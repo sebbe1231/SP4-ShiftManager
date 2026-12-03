@@ -1,0 +1,22 @@
+@startuml
+
+actor User
+
+
+rectangle "ShiftManager"{
+    usecase "Start Program" as UC1
+    usecase "Create Company" as UC2
+    usecase "Company Login" as UC3
+    usecase "Create User" as UC4
+    usecase "User Login" as UC5
+    usecase "Show Menu" as UC6
+    usecase "My Shifts" as UC7
+    usecase "Request a shift" as UC8
+    usecase "Edit shifts" as UC9
+
+
+ }
+
+
+
+@enduml
