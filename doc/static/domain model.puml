@@ -1,0 +1,40 @@
+@startuml
+
+
+
+object ShiftManager
+object Company
+object Employee
+
+object Manager
+object Shift
+
+object WeekendShift
+object EveningShift
+object MorningShift
+object NightShift
+object ReplacementShift
+
+object ShiftEditor
+object ShiftRequest
+
+ShiftManager --> Company : har
+
+Company "1" --> "0..*" Employee : har
+Company "1" --> "0..*" Manager : har
+
+Employee "1" --> "0..*" ShiftRequest : har
+Employee "1" --> "0...* "Shift : har
+
+Manager "1" --> "1" ShiftEditor : er
+ShiftEditor "1" --> "0..*" Employee : er
+ShiftEditor "1" --> "0..*" Shift : er
+Shift "1" *-- WeekendShift : er
+Shift "1" *-- EveningShift : er
+Shift "1" *-- MorningShift : er
+Shift "1" *-- NightShift : er
+Shift "1" *-- ReplacementShift : er
+
+ShiftRequest --> Shift : har
+
+@enduml
