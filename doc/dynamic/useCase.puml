@@ -15,6 +15,11 @@ rectangle "ShiftManager"{
     usecase "Edit shifts" as UC9
 
 
+User ---> UC1
+
+UC1 --> UC2
+
+
  }
 
 

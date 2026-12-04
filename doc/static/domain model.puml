@@ -17,15 +17,17 @@ object ReplacementShift
 
 object ShiftEditor
 object ShiftRequest
+object StaffTeam
 
 ShiftManager --> Company : har
 
-Company "1" --> "0..*" Employee : har
-Company "1" --> "0..*" Manager : har
+Company "1"--> "0..*" StaffTeam : har
 
 Employee "1" --> "0..*" ShiftRequest : har
 Employee "1" --> "0...* "Shift : har
 
+StaffTeam "1 "--> "0..*" Manager : har
+StaffTeam "1 "--> "0..*" Employee : har
 Manager "1" --> "1" ShiftEditor : er
 ShiftEditor "1" --> "0..*" Employee : er
 ShiftEditor "1" --> "0..*" Shift : er
