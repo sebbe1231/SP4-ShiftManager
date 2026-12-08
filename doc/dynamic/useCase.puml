@@ -4,20 +4,54 @@ actor User
 
 
 rectangle "ShiftManager"{
-    usecase "Start Program" as UC1
-    usecase "Create Company" as UC2
-    usecase "Company Login" as UC3
-    usecase "Create User" as UC4
-    usecase "User Login" as UC5
-    usecase "Show Menu" as UC6
-    usecase "My Shifts" as UC7
-    usecase "Request a shift" as UC8
-    usecase "Edit shifts" as UC9
-
+    usecase "StartProgram" as UC1
+    usecase "CreateCompany" as UC2
+    usecase "CompanyLogin" as UC3
+    usecase "CreateUser" as UC4
+    usecase "DeleteUser" as UC5
+    usecase "UserLogin" as UC6
+    usecase "ShowUserMenu" as UC7
+    usecase "ShowCompanyMenu" as UC8
+    usecase "MyShifts" as UC9
+    usecase "CancelRequest" as UC10
+    usecase "RequestSickDay" as UC11
+    usecase "RequestShift" as UC12
+    usecase "AssignShift" as UC13
+    usecase "EditShifts" as UC14
+    usecase "AddWorkstation" as UC15
+    usecase "AcceptShiftRequest" as UC16
+    usecase "Logout" as UC17
 
 User ---> UC1
+UC1 --> UC3
+UC1 --> UC6
 
-UC1 --> UC2
+UC3 --> UC2
+UC2 --> UC8
+UC3 --> UC8
+
+UC6 -----> UC7
+UC7 <...> UC9
+UC7 <...> UC11
+
+UC7 <...> UC12
+UC7 <...> UC13 : Manager
+UC7 <...> UC14 : Manager
+UC7 <...> UC15 : Manager
+UC7 <...> UC16 : Manager
+UC7 <...> UC10
+
+
+UC8 <...> UC4
+UC8 <...> UC5
+
+UC7 ---> UC17
+UC8 --> UC17
+
+
+
+
+
 
 
  }
