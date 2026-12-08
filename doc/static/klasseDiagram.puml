@@ -2,24 +2,174 @@
 !pragma layout smetana
 
 
-class Main {
-+ static void main(String[] args)
+class ShiftManager {
+  - DBConnector db
+  - Company currentCompany
+  - User currentUser
+  - Timesheet currentTimesheet
+  + boolean createCompany(String name, String password)
+  + boolean companyLogin(String name, String password)
+  + boolean userLogin(String username, String password)
+  + boolean createUser(String username, String password, String name, int permissionLevel)
+  + boolean deleteUser(String username)
+  + void showWeek(int week, int year)
+  + void save()
+  + void logout()
+  + Company getCurrentCompany()
+  + User getCurrentUser()
+  + Timesheet getCurrentTimesheet()
 }
 
+class DBConnector {
+  + void connect()
+  + boolean companyExists(String name)
+  + void saveCompany(Company company)
+  + Company loadCompany(String name)
+  + String findCompanyName(String username)
+  + void saveUser(User user, String companyName)
+  + void deleteUser(String username)
+  + void saveTimesheet(Timesheet ts, String companyName)
+}
 
+class Company {
+  - String name
+  - String password
+  - ArrayList<User> users
+  - ArrayList<Timesheet> timesheets
+  + String getName()
+  + boolean checkPassword(String password)
+  + boolean addUser(User user)
+  + boolean removeUser(String username)
+  + User findUser(String username)
+  + ArrayList<Employee> getEmployees()
+  + Timesheet getTimesheet(int week, int year)
+}
 
+abstract class User {
+  - String username
+  - String password
+  - String name
+  - int permissionLevel
+  + String getUsername()
+  + String getName()
+  + int getPermissionLevel()
+  + boolean checkPassword(String password)
+}
 
+class Manager {
+  + void assignShift(Shift shift, Employee employee)
+  + void editShift(Shift shift, LocalTime start, LocalTime end)
+  + void addWorkstation(Timesheet ts, String name)
+  + void acceptShiftRequest(ShiftRequest request)
+  + void rejectShiftRequest(ShiftRequest request)
+}
 
+class Employee {
+  + ArrayList<Shift> getMyShifts(Timesheet ts)
+  + ShiftRequest requestShift(Timesheet ts, Shift shift)
+  + ShiftRequest requestSickDay(Timesheet ts, Shift shift)
+  + boolean cancelRequest(ShiftRequest request)
+}
 
+class Timesheet {
+  - int weekNumber
+  - int year
+  - ArrayList<Workstation> workstations
+  - ArrayList<Shift> shifts
+  - ArrayList<ShiftRequest> requests
+  + ArrayList<Workstation> getWorkstations()
+  + void addWorkstation(Workstation workstation)
+  + Shift getShift(Workstation workstation, DayOfWeek day)
+  + ArrayList<Shift> getShiftsFor(Employee employee)
+  + ArrayList<Shift> getOpenShifts()
+  + void addRequest(ShiftRequest request)
+  + ArrayList<ShiftRequest> getPendingRequests()
+  + ArrayList<ShiftRequest> getRequestsBy(Employee employee)
+}
 
+class Workstation {
+  - String name
+  + String getName()
+}
 
+class Shift {
+  - DayOfWeek day
+  - LocalTime startTime
+  - LocalTime endTime
+  - double hourlyRate
+  - ShiftType type
+  - ShiftStatus status
+  - Workstation workstation
+  - Employee employee
+  + double getHours()
+  + double getPay()
+  + boolean isRequestable()
+  + void assign(Employee employee)
+  + void markSick()
+  + void setTime(LocalTime start, LocalTime end)
+}
 
+class ShiftRequest {
+  - Employee employee
+  - Shift shift
+  - RequestType type
+  - RequestStatus status
+  + void accept()
+  + void reject()
+  + boolean cancel()
+  + boolean isPending()
+}
 
+enum ShiftType {
+  MORNING
+  EVENING
+  NIGHT
+  --
+  - double payMultiplier
+  + double getPayMultiplier()
+}
 
+enum ShiftStatus {
+  OPEN
+  ASSIGNED
+  SICK
+}
 
+enum RequestType {
+  TAKE_SHIFT
+  SICK_DAY
+}
 
+enum RequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
 
+ShiftManager --> "1" DBConnector
+ShiftManager --> "0..1" Company : currentCompany
+ShiftManager --> "0..1" User : currentUser
+ShiftManager --> "0..1" Timesheet : currentTimesheet
 
+User <|-- Manager
+User <|-- Employee
 
+Company "1" *-- "0..*" User : ansatte
+Company "1" *-- "0..*" Timesheet : uger
+Timesheet "1" *-- "0..*" Workstation : rækker
+Timesheet "1" *-- "0..*" Shift : celler
+Timesheet "1" *-- "0..*" ShiftRequest
 
+Shift "0..*" --> "1" Workstation
+Shift "0..*" --> "0..1" Employee : tildelt
+ShiftRequest "0..*" --> "1" Shift
+ShiftRequest "0..*" --> "1" Employee : anmodet af
+
+Shift --> ShiftType
+Shift --> ShiftStatus
+ShiftRequest --> RequestType
+ShiftRequest --> RequestStatus
+
+DBConnector ..> Company : loader / gemmer
 @enduml
