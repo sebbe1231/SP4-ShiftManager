@@ -114,8 +114,8 @@ class ShiftRequest {
   - Shift shift
   - RequestType type
   - RequestStatus status
-  + void accept()
-  + void reject()
+  + boolean accept()
+  + boolean reject()
   + boolean cancel()
   + boolean isPending()
 }
