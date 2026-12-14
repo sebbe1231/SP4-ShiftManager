@@ -1,6 +1,7 @@
 package dk.shiftmanager;
 
 import java.time.DayOfWeek;
+import java.time.LocalTime;
 import java.util.ArrayList;
 
 public class Timesheet {
@@ -33,15 +34,15 @@ public class Timesheet {
     }
 
     public void addWorkstation(Workstation workstation){
-        workstation.add(workstation);
+        workstations.add(workstation);
         for (DayOfWeek day : DayOfWeek.values()){
-            shifts.add(new Shift(day, workstation));
+            shifts.add(new Shift(workstation, day, LocalTime.of(8, 0), LocalTime.of(16, 0), 150.0, ShiftType.MORNING));
         }
     }
 
     public Shift getShift(Workstation workstation, DayOfWeek day){
         for (Shift shift : shifts){
-            if (shift.getWorkstation() == workstation & shift.getDay() == day){
+            if (shift.getWorkstation() == workstation && shift.getDay() == day){
                 return shift;
             }
         } return null;
@@ -57,7 +58,7 @@ public class Timesheet {
     }
 
     public void addRequest(ShiftRequest request){
-        request.add(request);
+        requests.add(request);
     }
 
     public ArrayList<ShiftRequest> getPendingRequests() {

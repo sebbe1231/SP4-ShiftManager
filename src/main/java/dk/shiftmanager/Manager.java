@@ -20,8 +20,8 @@ public class Manager extends User {
         ts.addWorkstation(new Workstation(name));
     }
 
-    public void acceptShiftRequest(ShiftReqeust reqeust){
-        reqeust.accept();
+    public void acceptShiftRequest(ShiftRequest request){
+        request.accept();
     }
 
     public void rejectShiftRequest(ShiftRequest request){
