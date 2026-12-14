@@ -52,12 +52,31 @@ public class DBInitializer {
                     team_id INTEGER NOT NULL,
                     is_available BOOLEAN NOT NULL DEFAULT FALSE,
 
-                    date TEXT NOT NULL,
-                    start_time TEXT NOT NULL,
-                    end_time TEXT NOT NULL,
+                    date INTEGER NOT NULL,
+                    start_time INTEGER NOT NULL,
+                    end_time INTEGER NOT NULL,
 
                     FOREIGN KEY (user_id, team_id) REFERENCES team_users(user_id, team_id)
                 );
+                """;
+
+        String WorkStationTable = """
+                CREATE TABLE IF NOT EXISTS work_stations (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    team_id INTEGER NOT NULL,
+                    name TEXT NOT NULL,
+                
+                    FOREIGN KEY (team_id) REFERENCES teams(id)
+                """;
+
+        String ShiftRequestTable = """
+                CREATE TABLE IF NOT EXISTS shift_requests (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    shift_id INTEGER NOT NULL,
+                
+                    FOREIGN KEY (user_id) REFERENCES users(id),
+                    FOREIGN KEY (shift_id) REFERENCES shifts(id)
                 """;
 
         try (Connection connection = DBConnector.connect();
@@ -67,6 +86,8 @@ public class DBInitializer {
             statement.execute(TeamTable);
             statement.execute(TeamUsersTable);
             statement.execute(ShiftTable);
+            statement.execute(WorkStationTable);
+            statement.execute(ShiftRequestTable);
         }
     }
 }
