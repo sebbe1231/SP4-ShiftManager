@@ -21,6 +21,10 @@ public class Company {
         this.employees = new ArrayList<>();
     }
 
+    public int getId() {
+        return this.id;
+    }
+
     public String getName() {
         return this.name;
     }

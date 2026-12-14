@@ -6,5 +6,4 @@ module dk.shiftmanager {
 
     exports dk.shiftmanager;
     opens dk.shiftmanager to javafx.fxml;
-
 }

@@ -45,4 +45,40 @@ public class UserRepository {
             }
         }
     }
+
+    public static User login(String email, String password) throws SQLException {
+        String sql = """
+                SELECT id
+                FROM users
+                WHERE email = ? AND password_hash = ?
+                """;
+
+        try (Connection connection = DBConnector.connect(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, email);
+            statement.setString(2, password);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    return getUser(result.getInt("id"));
+                }
+                return null;
+            }
+        }
+    }
+
+    public static int getUserId(String email) throws SQLException {
+        String sql = """
+                SELECT id FROM users WHERE email = ?
+                """;
+
+        try (Connection connection = DBConnector.connect(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, email);
+
+            ResultSet result = statement.executeQuery();
+            if (result.next()) {
+                return result.getInt("id");
+            }
+            return -1;
+        }
+    }
 }

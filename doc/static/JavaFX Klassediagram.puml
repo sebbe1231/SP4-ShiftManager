@@ -1,0 +1,114 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+
+
+abstract class Application <<JavaFX>>
+
+class Main {
+  + void start(Stage stage)
+  + {static} void main(String[] args)
+}
+
+class SceneManager {
+  - Stage stage
+  - ShiftManager shiftManager
+  + void switchTo(String fxmlFile)
+}
+
+abstract class BaseController {
+  # ShiftManager shiftManager
+  # SceneManager sceneManager
+  + void init(ShiftManager shiftManager, SceneManager sceneManager)
+  # void onShow()
+}
+
+class StartController {
+  - void onCompanyClicked()
+  - void onEmployeeClicked()
+}
+
+class CompanyLoginController {
+  - TextField nameField
+  - PasswordField passwordField
+  - Label errorLabel
+  - void onLoginClicked()
+  - void onCreateCompanyClicked()
+}
+
+class CompanyMenuController {
+  - ListView<User> userList
+  - TextField usernameField
+  - PasswordField passwordField
+  - TextField nameField
+  - ComboBox<String> roleBox
+  - Label errorLabel
+  # void onShow()
+  - void onCreateUserClicked()
+  - void onDeleteUserClicked()
+  - void onLogoutClicked()
+}
+
+class UserLoginController {
+  - TextField usernameField
+  - PasswordField passwordField
+  - Label errorLabel
+  - void onLoginClicked()
+}
+
+abstract class TimesheetController {
+  # GridPane grid
+  # Label weekLabel
+  # void onShow()
+  # void drawTimesheet()
+  # {abstract} String getCellText(Shift shift)
+  # String getCellStyle(Shift shift)
+  # {abstract} void onCellClicked(Shift shift)
+  - void onNextWeekClicked()
+  - void onPreviousWeekClicked()
+  - void onLogoutClicked()
+}
+
+class ManagerViewController {
+  - Manager manager
+  - ListView<ShiftRequest> requestList
+  # void onShow()
+  # String getCellText(Shift shift)
+  # void onCellClicked(Shift shift)
+  - void onAddWorkstationClicked()
+  - void onAcceptRequestClicked()
+  - void onRejectRequestClicked()
+}
+
+class EmployeeViewController {
+  - Employee employee
+  - ListView<ShiftRequest> myRequestList
+  - CheckBox onlyMyShiftsBox
+  # void onShow()
+  # String getCellText(Shift shift)
+  # String getCellStyle(Shift shift)
+  # void onCellClicked(Shift shift)
+  - void onCancelRequestClicked()
+  - void onOnlyMyShiftsToggled()
+}
+
+class ShiftManager
+note right of ShiftManager : Se model-diagrammet
+
+Application <|-- Main
+Main ..> SceneManager : opretter
+Main ..> ShiftManager : opretter
+SceneManager --> "1" ShiftManager
+SceneManager ..> BaseController : loader FXML + init()
+
+BaseController <|-- StartController
+BaseController <|-- CompanyLoginController
+BaseController <|-- CompanyMenuController
+BaseController <|-- UserLoginController
+BaseController <|-- TimesheetController
+TimesheetController <|-- ManagerViewController
+TimesheetController <|-- EmployeeViewController
+
+BaseController --> "1" ShiftManager
+BaseController --> "1" SceneManager
+@enduml

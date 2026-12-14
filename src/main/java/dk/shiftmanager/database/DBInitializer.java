@@ -67,6 +67,7 @@ public class DBInitializer {
                     name TEXT NOT NULL,
                 
                     FOREIGN KEY (team_id) REFERENCES teams(id)
+                );
                 """;
 
         String ShiftRequestTable = """
@@ -77,6 +78,7 @@ public class DBInitializer {
                 
                     FOREIGN KEY (user_id) REFERENCES users(id),
                     FOREIGN KEY (shift_id) REFERENCES shifts(id)
+                );
                 """;
 
         try (Connection connection = DBConnector.connect();
