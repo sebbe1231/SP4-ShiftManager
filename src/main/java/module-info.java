@@ -5,5 +5,6 @@ module dk.shiftmanager {
     requires org.xerial.sqlitejdbc;
 
     exports dk.shiftmanager;
+    opens dk.shiftmanager to javafx.fxml;
 
 }
