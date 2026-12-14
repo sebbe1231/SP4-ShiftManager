@@ -1,5 +1,6 @@
 package dk.shiftmanager;
 
+import dk.shiftmanager.database.DBInitializer;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -8,11 +9,19 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
+
 public class ShiftManager extends Application {
 
     @Override
     public void start(Stage stage) {
 
+        try {
+            DBInitializer.initialize();
+            System.out.println("Database connected successfully!");
+        } catch (SQLException e) {
+            System.out.println("Database connection failed!");
+        }
         // Title
         Label title = new Label("Shift Manager");
         title.setStyle("-fx-font-size: 28px; -fx-font-weight: bold;");
