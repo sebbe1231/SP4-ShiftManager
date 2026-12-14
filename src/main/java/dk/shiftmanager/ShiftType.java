@@ -1,3 +1,5 @@
+package dk.shiftmanager;
+
 public enum ShiftType {
     MORNING(1.00),
     EVENING(1.25),

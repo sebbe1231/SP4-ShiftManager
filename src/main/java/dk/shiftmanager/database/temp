@@ -1,0 +1,188 @@
+package dk.shiftmanager.database;
+
+import java.sql.*;
+
+public class DBConnector {
+    private static final String URL = "jdbc:sqlite:shiftmanager.db";
+
+    public static Connection connect() throws SQLException {
+        Connection connection = DriverManager.getConnection(URL);
+
+        try (Statement statement = connection.createStatement()) {
+            statement.execute("PRAGMA foreign_keys = ON");
+        }
+
+        return connection;
+    }
+
+    public static void initialize() throws SQLException {
+        String CompanyTable = """
+                CREATE TABLE IF NOT EXISTS companies (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    password_hash TEXT NOT NULL,
+                    email TEXT
+                );
+                """;
+
+        String UserTable = """
+                CREATE TABLE IF NOT EXISTS users (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    password_hash TEXT NOT NULL,
+                    email TEXT
+                );
+                """;
+
+        String TeamTable = """
+                CREATE TABLE IF NOT EXISTS teams (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    company_id INTEGER NOT NULL,
+
+                    FOREIGN KEY (company_id) REFERENCES companies(id)
+                );
+                """;
+
+        String TeamUsersTable = """
+                CREATE TABLE IF NOT EXISTS team_users (
+                    user_id INTEGER NOT NULL,
+                    team_id INTEGER NOT NULL,
+                    is_manager BOOLEAN NOT NULL DEFAULT FALSE,
+
+                    PRIMARY KEY (user_id, team_id),
+
+                    FOREIGN KEY (user_id) REFERENCES users(id),
+                    FOREIGN KEY (team_id) REFERENCES teams(id)
+                );
+                """;
+
+        String ShiftTable = """
+                CREATE TABLE IF NOT EXISTS shifts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    team_id INTEGER NOT NULL,
+                    is_available BOOLEAN NOT NULL DEFAULT FALSE,
+
+                    date TEXT NOT NULL,
+                    start_time TEXT NOT NULL,
+                    end_time TEXT NOT NULL,
+
+                    FOREIGN KEY (user_id, team_id) REFERENCES team_users(user_id, team_id)
+                );
+                """;
+
+        try (Connection connection = connect();
+            Statement statement = connection.createStatement()) {
+            statement.execute(CompanyTable);
+            statement.execute(UserTable);
+            statement.execute(TeamTable);
+            statement.execute(TeamUsersTable);
+            statement.execute(ShiftTable);
+        }
+    }
+
+
+    // ###########
+    // ### ADD ###
+    // ###########
+
+    public static void addUser(String name, String passwordHash, String email) throws SQLException{
+        String sql = """
+                INSERT INTO users (name, password_hash, email)
+                VALUES (?, ?, ?)
+                """;
+
+        try (Connection connection = connect(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, name);
+            statement.setString(2, passwordHash);
+            statement.setString(3, email);
+
+            statement.executeUpdate();
+        }
+    }
+
+    public static void addCompany(String name, String passwordHash, String email) throws SQLException {
+        String sql = """
+                INSERT INTO companies (name, password_hash, email)
+                VALUES (?, ?, ?)
+                """;
+
+        try (Connection connection = connect(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, name);
+            statement.setString(2, passwordHash);
+            statement.setString(3, email);
+
+            statement.executeUpdate();
+        }
+    }
+
+    public static void addTeam(String name, int companyId) throws SQLException {
+        String sql = """
+                INSERT INTO teams (name, company_id)
+                VALUES (?, ?)
+                """;
+
+        try (Connection connection = connect(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, name);
+            statement.setInt(2, companyId);
+
+            statement.executeUpdate();
+        }
+    }
+
+    public static void addShift(int userId, int teamId, boolean isAvailable, String date, String startTime, String endTime) throws SQLException {
+        String sql = """
+                INSERT INTO shifts (user_id, team_id, is_available, date, start_time, end_time)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """;
+
+        try (Connection connection = connect(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, userId);
+            statement.setInt(2, teamId);
+            statement.setBoolean(3, isAvailable);
+            statement.setString(4, date);
+            statement.setString(5, startTime);
+            statement.setString(6, endTime);
+
+            statement.executeUpdate();
+        }
+    }
+
+    public static void addUserToTeam(int userId, int teamId, boolean isManager) throws SQLException {
+        String sql = """
+                INSERT INTO team_users (user_id, team_id, is_manager)
+                VALUES (?, ?, ?)
+                """;
+
+        try (Connection connection = connect(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, userId);
+            statement.setInt(2, teamId);
+            statement.setBoolean(3, isManager);
+
+            statement.executeUpdate();
+        }
+    }
+
+
+    // ##############
+    // ### REMOVE ###
+    // ##############
+
+    public static void removeUserFromTeam(int userId, int teamId) throws SQLException {
+        String sql = """
+                DELETE FROM team_users WHERE user_id = ? AND team_id = ?
+                """;
+
+        try (Connection connection = connect(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, userId);
+            statement.setInt(2, teamId);
+
+            statement.executeUpdate();
+        }
+    }
+
+
+    // ############
+    // ###
+}

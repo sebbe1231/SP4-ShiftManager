@@ -1,9 +1,11 @@
+package dk.shiftmanager;
+
 import java.util.ArrayList;
 
 public class Employee extends User {
 
-    public Employee(String username, String password, String name){
-        super(username, password, name, employeeLevel);
+    public Employee(int id, String username, String password, String name){
+        super(id, username, password, name, employeeLevel);
     }
 
     public ArrayList<Shift> getMyShifts(Timesheet ts){
@@ -14,7 +16,7 @@ public class Employee extends User {
         if(!shift.isRequestable()){
             return null;
         }
-        ShiftRequest request = new ShiftRequest(this, shift, RequestType.takeShift);
+        ShiftRequest request = new ShiftRequest(this, shift, RequestType.TAKE_SHIFT);
         ts.addRequest(request);
         return request;
     }
@@ -22,7 +24,7 @@ public class Employee extends User {
     public ShiftRequest requestSickDay(Timesheet ts, Shift shift){
         if (!ts.getShiftsFor(this).contains(shift)){return null;
         }
-        ShiftRequest request = new ShiftRequest(this, shift RequestType.sickDay);
+        ShiftRequest request = new ShiftRequest(this, shift, RequestType.SICK_DAY);
         ts.addRequest(request);
         return request;
     }

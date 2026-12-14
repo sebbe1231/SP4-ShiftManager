@@ -1,3 +1,5 @@
+package dk.shiftmanager;
+
 public class Workstation {
     private String name;
 

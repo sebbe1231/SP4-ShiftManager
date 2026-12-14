@@ -1,3 +1,5 @@
+package dk.shiftmanager;
+
 public class ShiftRequest {
     private Employee employee;
     private Shift shift;

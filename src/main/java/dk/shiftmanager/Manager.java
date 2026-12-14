@@ -1,9 +1,10 @@
+package dk.shiftmanager;
 import java.time.LocalTime;
 
 public class Manager extends User {
 
-    public Manager(String username, String password, String name){
-        super(username, password, name, managerLevel);
+    public Manager(int id, String username, String password, String name){
+        super(id, username, password, name, managerLevel);
     }
 
     public void assignShift(Shift shift, Employee employee){
@@ -11,7 +12,7 @@ public class Manager extends User {
 
     }
 
-    public void edit(Shift shift, localTime start, localTime end){
+    public void edit(Shift shift, LocalTime start, LocalTime end){
         shift.setTime(start, end);
     }
 
