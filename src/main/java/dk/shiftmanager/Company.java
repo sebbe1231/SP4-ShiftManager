@@ -18,6 +18,7 @@ public class Company {
         this.name = name;
         this.password = password;
         this.email = email;
+        this.employees = new ArrayList<>();
     }
 
     public String getName() {

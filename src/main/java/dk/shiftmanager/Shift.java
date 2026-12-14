@@ -22,7 +22,7 @@ public class Shift {
         this.endTime = endTime;
         this.hourlyRate = hourlyRate;
         this.type = type;
-        this.employee = null;
+        this.status = ShiftStatus.OPEN;
     }
 
 
@@ -43,7 +43,7 @@ public class Shift {
     }
 
     public boolean isRequestable(){
-        return status.equals("OPEN") || status.equals("SICK");
+        return status == ShiftStatus.OPEN || status == ShiftStatus.SICK;
     }
 
     public void assign(Employee employee){
@@ -58,6 +58,18 @@ public class Shift {
     public void setTime(LocalTime start, LocalTime end){
         this.startTime = start;
         this.endTime = end;
+    }
+
+    public Workstation getWorkstation() {
+        return workstation;
+    }
+
+    public DayOfWeek getDay() {
+        return day;
+    }
+
+    public Employee getEmployee() {
+        return employee;
     }
 
 }

@@ -45,6 +45,10 @@ public class ShiftRequest {
         return status == RequestStatus.PENDING;
     }
 
+    public Employee getEmployee() {
+        return employee;
+    }
+
 
 
 }

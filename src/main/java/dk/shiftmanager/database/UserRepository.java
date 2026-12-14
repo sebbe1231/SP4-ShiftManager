@@ -1,4 +1,8 @@
-package dk.shiftmanager;
+package dk.shiftmanager.database;
+
+import dk.shiftmanager.Employee;
+import dk.shiftmanager.Manager;
+import dk.shiftmanager.User;
 
 import java.sql.*;
 
