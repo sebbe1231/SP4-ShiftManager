@@ -203,7 +203,7 @@ public class TimesheetController {
         selectedShift = dayName + " " + time;
         selectedEmployee = employee;
 
-        // 150 kr per hour, and 1.5 times more in the weekend
+
         double pay = hours * 150;
         if (dayName.equals("Saturday") || dayName.equals("Sunday")) {
             pay = pay * 1.5;
